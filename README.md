@@ -1,27 +1,19 @@
-# Ember Client — Minecraft Java 1.21.1
+# Ember Client — Minecraft 1.21.1
 
-A starter Fabric client-side mod with an in-game Ember menu and a small configurable HUD.
-It is deliberately legit: it does not add combat cheats, reach changes, aim assistance, or other unfair gameplay features.
+A client-side Fabric mod prototype focused on a charcoal-and-ember-orange interface.
 
-## Included in this starter
-- Right Shift opens the Ember menu in-game.
-- Black/charcoal panel with ember-orange accent.
-- Toggleable HUD, FPS counter, coordinates, and keystrokes.
-- Fabric client-side mod structure for Minecraft 1.21.1 / Java 21.
+## Included in this starter build
+- Ember branding on the Minecraft title screen
+- Right Shift opens the Ember ClickGUI
+- Module toggle interface
+- FPS and XYZ HUD overlay
+- Fabric 1.21.1 / Java 21 project setup
+- GitHub Actions build workflow
+
+This is an early foundation, not a complete Lunar Client replacement. The module list currently contains basic UI toggles; additional features such as draggable HUD editing, CPS, ping, keystrokes, cosmetics, Spotify integration, and persistent settings still need implementation.
 
 ## Build
-1. Install a JDK 21.
-2. Open this folder in IntelliJ IDEA (or another Gradle IDE).
-3. Allow Gradle to sync and download dependencies.
-4. Run `./gradlew build` (Windows: `gradlew.bat build`).
-5. The mod jar will be in `build/libs/`.
+Use Java 21 and Gradle 8.10.2:
+`gradle clean build`
 
-Install Fabric Loader for Minecraft 1.21.1 and put the built jar plus Fabric API in `.minecraft/mods`.
-
-## Spotify integration status
-The menu currently marks Spotify as setup-required; it does not pretend playback controls work yet.
-Real Spotify playback control needs a Spotify Developer app and OAuth authorization for the player's account.
-The next implementation step is to add a secure OAuth flow and call Spotify's playback endpoints only when the account has an active Spotify playback device. Never paste a Spotify password or client secret into the mod source.
-
-## Notes
-This is a source starter, not a prebuilt/tested release jar. Gradle must resolve the Minecraft/Fabric dependencies on your machine before it can be compiled.
+The mod jar is generated in `build/libs/`.

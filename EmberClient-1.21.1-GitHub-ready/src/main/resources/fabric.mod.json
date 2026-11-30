@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "ember",
+  "version": "${version}",
+  "name": "Ember Client",
+  "description": "A cosmetic and quality-of-life client-side Minecraft mod.",
+  "authors": ["Ember"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["gg.ember.client.EmberClient"]
+  },
+  "mixins": ["ember.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

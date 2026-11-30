@@ -5,4 +5,11 @@ pluginManagement {
         mavenCentral()
     }
 }
-rootProject.name = 'ember-client'
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        mavenCentral()
+        maven { url = 'https://maven.fabricmc.net/' }
+    }
+}
+rootProject.name = 'EmberClient'
