@@ -1,0 +1,43 @@
+name: Build Ember Client
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Build Ember Client
+        run: gradle clean build
+
+      - name: Inspect generated JAR
+        run: |
+          find build/libs -maxdepth 1 -type f -name '*.jar' -print -exec ls -lh {} \;
+          JAR=$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' | head -n 1)
+          test -n "$JAR" || { echo 'No mod JAR was generated'; exit 1; }
+          jar tf "$JAR" | grep -q 'fabric.mod.json' || { echo 'Missing fabric.mod.json'; exit 1; }
+          jar tf "$JAR" | grep -q 'gg/ember/client/EmberClient.class' || { echo 'Missing EmberClient class'; exit 1; }
+
+      - name: Upload Ember JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: EmberClient-1.21.1
+          path: build/libs/*.jar
+          if-no-files-found: error
+  
